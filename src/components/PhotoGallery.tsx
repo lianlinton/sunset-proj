@@ -13,7 +13,7 @@ interface Photo {
 
 interface PhotoGalleryProps {
   photos: Photo[];
-  featuredPhoto: Photo;
+  featuredPhoto: Photo | null;
   searchQuery: string;
   onPhotoClick: (photo: Photo) => void;
 }
@@ -30,7 +30,7 @@ export function PhotoGallery({ photos, featuredPhoto, searchQuery, onPhotoClick 
     <div className="ml-60 min-h-screen bg-background">
       <div className="p-8">
         {/* Pic of the Day Section */}
-        {!searchQuery && (
+        {!searchQuery && featuredPhoto && (
           <div className="mb-12">
             <div className="flex items-center gap-2 mb-6">
               <Star className="h-6 w-6 text-yellow-500 fill-current" />
@@ -47,7 +47,14 @@ export function PhotoGallery({ photos, featuredPhoto, searchQuery, onPhotoClick 
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                 />
               </div>
-
+              <div className="p-6">
+                <h3 className="text-xl font-semibold text-foreground mb-2">{featuredPhoto.title}</h3>
+                <p className="text-muted-foreground text-sm mb-3 line-clamp-2">{featuredPhoto.description}</p>
+                <div className="flex items-center justify-between text-xs text-muted-foreground">
+                  <span>{featuredPhoto.location}</span>
+                  <span>by {featuredPhoto.photographer}</span>
+                </div>
+              </div>
             </div>
           </div>
         )}
